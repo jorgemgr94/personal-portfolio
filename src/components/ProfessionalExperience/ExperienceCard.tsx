@@ -65,7 +65,10 @@ function ExperienceCard({
                   >
                     <span>
                       {isExpanded ? 'Show Less' : 'Show More'}
-                      <span className="sr-only"> about {companyName}</span>
+                      <span className="sr-only">
+                        {' '}
+                        about {companyName}, {jobTitle}
+                      </span>
                     </span>
                     <svg
                       className={`w-4 h-4 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}
