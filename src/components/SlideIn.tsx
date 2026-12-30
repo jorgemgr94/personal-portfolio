@@ -1,5 +1,6 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useMemo } from 'react';
+import { alwaysRevealed, cn } from '@/lib/utils';
 
 type Direction = 'left' | 'right' | 'up' | 'down';
 
@@ -69,7 +70,7 @@ export default function SlideIn({
         duration,
         ease: 'easeOut'
       }}
-      className={className}
+      className={cn(alwaysRevealed, className)}
     >
       {children}
     </motion.div>
