@@ -61,6 +61,7 @@ export default function SlideIn({
   return (
     <motion.div
       ref={ref}
+      data-reveal
       initial="hidden"
       animate={isInView ? 'visible' : 'hidden'}
       variants={variants}

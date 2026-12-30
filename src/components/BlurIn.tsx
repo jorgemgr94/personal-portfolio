@@ -47,6 +47,7 @@ export default function BlurIn({
   return (
     <motion.div
       ref={ref}
+      data-reveal
       initial="hidden"
       animate={isInView ? 'visible' : 'hidden'}
       variants={variants}

@@ -21,9 +21,24 @@
 }
 
 @layer utilities {
-  html {
-    --scroll-behavior: smooth !important;
-    scroll-behavior: smooth !important;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      --scroll-behavior: smooth !important;
+      scroll-behavior: smooth !important;
+    }
+  }
+}
+
+/*
+  The server renders SlideIn and BlurIn in their hidden state, and JavaScript
+  reveals them. Show them at once when it cannot run, on paper, or when the
+  person asked for less motion.
+*/
+@media print, (scripting: none), (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
   }
 }
 
