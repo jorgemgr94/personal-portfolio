@@ -1,5 +1,7 @@
+const site = require('./src/data/site.json');
+
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-  siteUrl: 'https://jorgemgr.com',
+  siteUrl: site.url,
   generateRobotsTxt: true
 };
