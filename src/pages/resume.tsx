@@ -6,6 +6,7 @@ import {
   formatDateFromISO,
   formatDuration
 } from '@/helpers/format';
+import { useToday } from '@/hooks/useToday';
 import Head from 'next/head';
 import { FaEnvelope, FaGlobe, FaMapMarkerAlt } from 'react-icons/fa';
 
@@ -14,6 +15,7 @@ import { FaEnvelope, FaGlobe, FaMapMarkerAlt } from 'react-icons/fa';
  * Designed for ATS compatibility and high-density information clarity.
  */
 function Resume() {
+  const today = useToday();
   const handlePrint = () => window.print();
 
   const categoryOrder = Object.keys(resumeConfig.skillsCategories);
@@ -150,7 +152,7 @@ function Resume() {
                           : 'Present'}
                       </div>
                       <div className="text-slate-500 italic text-[11px] font-medium">
-                        {formatDuration(exp.startDate, exp.endDate)}
+                        {formatDuration(exp.startDate, exp.endDate ?? today)}
                       </div>
                     </div>
                   </div>

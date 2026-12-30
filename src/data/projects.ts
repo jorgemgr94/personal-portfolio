@@ -39,7 +39,7 @@ export const projects: Project[] = [
       title: 'Distributed Orders Platform',
       description:
         'An early draft for exploring order workflows across service boundaries. The longer-term goal is to experiment with synchronous and asynchronous communication, failure handling, and deployment patterns, but those parts are not implemented yet.',
-      githubLink: 'https://github.com/jorgemgr94/distributed-orders'
+      githubLink: null
     }
   },
   {
