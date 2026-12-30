@@ -6,7 +6,7 @@ function Projects() {
   return (
     <section
       id="projects"
-      className="py-16 px-4 max-w-4xl min-h-screen mx-auto"
+      className="scroll-mt-10 py-16 px-4 max-w-4xl min-h-screen mx-auto"
     >
       <SectionTitle
         title="Personal Projects"

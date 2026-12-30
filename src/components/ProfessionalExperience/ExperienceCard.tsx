@@ -55,13 +55,29 @@ function ExperienceCard({
                   <h3 className="text-lg font-semibold ">{companyName}</h3>
 
                   {/* Chevron Icon */}
-                  <span className="flex items-center space-x-1 px-2 py-1 text-xs font-medium text-gray-600 dark:text-gray-400 transition-colors duration-200">
-                    <span>{isExpanded ? 'Show Less' : 'Show More'}</span>
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    onClick={(e) => {
+                      // The whole row also reacts to a click.
+                      e.stopPropagation();
+                      onToggle();
+                    }}
+                    className="flex cursor-pointer items-center space-x-1 px-2 py-1 text-xs font-medium text-gray-600 dark:text-gray-400 transition-colors duration-200"
+                  >
+                    <span>
+                      {isExpanded ? 'Show Less' : 'Show More'}
+                      <span className="sr-only">
+                        {' '}
+                        about {companyName}, {jobTitle}
+                      </span>
+                    </span>
                     <svg
                       className={`w-4 h-4 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
+                      aria-hidden="true"
                     >
                       <path
                         strokeLinecap="round"
@@ -70,7 +86,7 @@ function ExperienceCard({
                         d="M19 9l-7 7-7-7"
                       />
                     </svg>
-                  </span>
+                  </button>
                 </div>
                 {/* Job Title */}
                 <p className="text-sm mb-2">{jobTitle}</p>

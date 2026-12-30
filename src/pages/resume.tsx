@@ -98,7 +98,7 @@ function Resume() {
         </header>
 
         <section className="mb-10">
-          <h3 className="text-[11px] font-black text-slate-400 uppercase tracking-[0.3em] mb-4 border-l-2 border-slate-100 pl-3">
+          <h3 className="text-[11px] font-black text-slate-500 uppercase tracking-[0.3em] mb-4 border-l-2 border-slate-100 pl-3">
             Summary
           </h3>
           <Markdown content={personalInfo.summary} />
@@ -106,7 +106,7 @@ function Resume() {
 
         {/* Technical Skills */}
         <section className="mb-10">
-          <h3 className="text-[11px] font-black text-slate-400 uppercase tracking-[0.3em] mb-4 border-l-2 border-slate-100 pl-3">
+          <h3 className="text-[11px] font-black text-slate-500 uppercase tracking-[0.3em] mb-4 border-l-2 border-slate-100 pl-3">
             Technical Skills
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 print:grid-cols-2 gap-8 text-[13px]">
@@ -127,7 +127,7 @@ function Resume() {
 
         {/* Professional Experience */}
         <section className="mb-10">
-          <h3 className="text-[11px] font-black text-slate-400 uppercase tracking-[0.3em] mb-6 border-l-2 border-slate-100 pl-3">
+          <h3 className="text-[11px] font-black text-slate-500 uppercase tracking-[0.3em] mb-6 border-l-2 border-slate-100 pl-3">
             Experience
           </h3>
           <div className="space-y-10">
@@ -151,7 +151,7 @@ function Resume() {
                           ? formatDateFromISO(exp.endDate)
                           : 'Present'}
                       </div>
-                      <div className="text-slate-400 italic text-[11px] font-medium">
+                      <div className="text-slate-500 italic text-[11px] font-medium">
                         {formatDuration(exp.startDate, exp.endDate ?? today)}
                       </div>
                     </div>
