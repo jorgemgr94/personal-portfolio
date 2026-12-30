@@ -18,7 +18,7 @@ function AboutMe() {
   return (
     <section
       id="about"
-      className="py-16 px-4 max-w-4xl min-h-[calc(100vh-4rem)] mx-auto flex items-center"
+      className="scroll-mt-10 py-16 px-4 max-w-4xl min-h-[calc(100vh-4rem)] mx-auto flex items-center"
     >
       <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-4 md:gap-y-4">
         {/* Identity */}
@@ -33,9 +33,9 @@ function AboutMe() {
               priority
             />
             <div className="min-w-0 space-y-3 sm:space-y-4">
-              <h2 className="text-4xl font-bold text-foreground sm:text-5xl">
+              <h1 className="text-4xl font-bold text-foreground sm:text-5xl">
                 Hi, I&apos;m {personalInfo.firstName} 👋
-              </h2>
+              </h1>
               <div className="text-lg font-medium text-muted-foreground">
                 {personalInfo.role}
               </div>
@@ -66,12 +66,12 @@ function AboutMe() {
           aria-labelledby="contact-heading"
           className="space-y-4 md:col-start-4 md:row-start-1"
         >
-          <h3
+          <h2
             id="contact-heading"
             className="mb-1 text-lg font-semibold text-foreground"
           >
             Contact
-          </h3>
+          </h2>
           <div className="flex flex-col items-start gap-3">
             <a
               href={`mailto:${personalInfo.email}`}
@@ -124,9 +124,9 @@ function AboutMe() {
 
         {/* Tech Stack */}
         <section className="space-y-4 md:col-start-4 md:row-start-2 md:mt-4">
-          <h3 className="mb-1 text-lg font-semibold text-foreground">
+          <h2 className="mb-1 text-lg font-semibold text-foreground">
             Current Stack
-          </h3>
+          </h2>
           <p className="text-sm text-muted-foreground">
             Technologies I&apos;m actively working with
           </p>
@@ -162,7 +162,10 @@ function AboutMe() {
           <section className="hidden md:block">
             <HoverCard>
               <HoverCardTrigger asChild>
-                <Button variant="link">
+                <Button
+                  variant="link"
+                  className="max-lg:h-auto max-lg:max-w-full max-lg:text-left max-lg:whitespace-normal"
+                >
                   Technologies I&apos;ve worked with
                   <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
                 </Button>

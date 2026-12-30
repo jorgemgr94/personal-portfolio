@@ -8,21 +8,12 @@ import {
 } from '@/components/ui/sheet';
 import { Menu } from 'lucide-react';
 import Image from 'next/image';
-import { useRouter } from 'next/router';
 import { useState } from 'react';
 import ThemeToggler from '../ThemeToggler';
 import { navigationItems } from './constants';
-import { NavigationItem } from './types';
-import { handleNavigation } from './utils';
 
 function MobileNavigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const router = useRouter();
-
-  const handleNavClick = (item: NavigationItem) => {
-    setMobileMenuOpen(false);
-    handleNavigation(item, router);
-  };
 
   return (
     <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
@@ -62,16 +53,17 @@ function MobileNavigation() {
 
           <nav className="flex flex-col px-2 py-4 space-y-1">
             {navigationItems.map((item) => (
-              <button
+              <a
                 key={item.name}
-                onClick={() => handleNavClick(item)}
+                href={item.section}
+                onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center justify-between px-4 py-3 rounded-xl text-lg font-medium transition-all duration-200 hover:bg-secondary/80 hover:text-primary active:scale-[0.98] cursor-pointer group text-left"
               >
                 <span className="relative">
                   {item.name}
                   <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
                 </span>
-              </button>
+              </a>
             ))}
           </nav>
         </div>

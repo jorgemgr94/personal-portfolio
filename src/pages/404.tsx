@@ -1,18 +1,22 @@
-import Link from 'next/link';
+import Head from 'next/head';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function PageNotFound404() {
   return (
-    <div className="flex items-center justify-center w-full min-h-screen bg-gray-100">
+    <main className="flex items-center justify-center w-full min-h-screen bg-gray-100">
+      <Head>
+        <title>Page not found | Jorge García</title>
+      </Head>
       <div className="flex flex-col items-center text-gray-700 lg:flex-row lg:space-x-16 lg:space-x-reverse">
         <div className="order-1 max-w-md px-2 text-sm md:text-base lg:px-0">
           <header className="mb-6">
-            <h2 className="text-4xl font-bold leading-none text-gray-400 select-none lg:text-6xl">
+            <p className="text-4xl font-bold leading-none text-gray-500 select-none lg:text-6xl">
               404
-            </h2>
-            <h3 className="text-xl font-light leading-normal lg:text-3xl md:text-3xl">
+            </p>
+            <h1 className="text-xl font-light leading-normal text-gray-700 lg:text-3xl md:text-3xl">
               Oops! Page not found!
-            </h3>
+            </h1>
           </header>
 
           <p className="max-w-sm mb-5 leading-5 md:leading-7">
@@ -22,7 +26,7 @@ export default function PageNotFound404() {
           </p>
           <Link
             href="/"
-            className="inline-block bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full"
+            className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full"
           >
             Back to home
           </Link>
@@ -37,6 +41,6 @@ export default function PageNotFound404() {
           />
         </div>
       </div>
-    </div>
+    </main>
   );
 }

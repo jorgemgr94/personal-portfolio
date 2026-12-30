@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { useTheme } from 'next-themes';
 
 export default function ThemeToggler() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -19,10 +19,10 @@ export default function ThemeToggler() {
     <Button
       variant="ghost"
       size="icon"
-      onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+      onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
       className="h-10 w-10 rounded-full"
     >
-      {theme === 'dark' ? (
+      {resolvedTheme === 'dark' ? (
         <Moon className="h-4 w-4" />
       ) : (
         <Sun className="h-4 w-4" />
