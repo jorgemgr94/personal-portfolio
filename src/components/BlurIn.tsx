@@ -1,5 +1,6 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useMemo } from 'react';
+import { alwaysRevealed, cn } from '@/lib/utils';
 
 interface BlurInProps {
   children: React.ReactNode;
@@ -47,7 +48,6 @@ export default function BlurIn({
   return (
     <motion.div
       ref={ref}
-      data-reveal
       initial="hidden"
       animate={isInView ? 'visible' : 'hidden'}
       variants={variants}
@@ -56,7 +56,7 @@ export default function BlurIn({
         duration,
         ease: 'easeOut'
       }}
-      className={className}
+      className={cn(alwaysRevealed, className)}
     >
       {children}
     </motion.div>
