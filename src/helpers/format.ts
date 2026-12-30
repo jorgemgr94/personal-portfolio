@@ -1,18 +1,12 @@
 import { DateTime } from 'luxon';
 
 /**
- * Format duration between two dates into a human-readable string.
- * Current positions count up to the build date: the pages are static, so the
- * browser's own date would not match the text they were published with.
+ * Format duration between two dates into a human-readable string
  * @param startDate - The start date in ISO format
- * @param endDate - The end date in ISO format, or null for the build date
+ * @param endDate - The end date in ISO format
  * @returns A formatted string representing the duration (e.g., "2 years 3 months")
  */
-export function formatDuration(
-  startDate: string,
-  endDate: string | null
-): string {
-  endDate = endDate || process.env.NEXT_PUBLIC_BUILD_DATE!;
+export function formatDuration(startDate: string, endDate: string): string {
   const d1 = DateTime.fromISO(startDate);
   const d2 = DateTime.fromISO(endDate);
 

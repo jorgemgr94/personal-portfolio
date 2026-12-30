@@ -1,5 +1,6 @@
 import { ProfessionalExperience } from '@/data/types';
 import { formatDateFromISO, formatDuration } from '@/helpers/format';
+import { useToday } from '@/hooks/useToday';
 import Image from 'next/image';
 import BlurIn from '../BlurIn';
 import ExperienceCardDetail from './ExperienceCardDetail';
@@ -16,6 +17,7 @@ function ExperienceCard({
   const { companyName, jobTitle, startDate, endDate, companyLogo, companyUrl } =
     experience;
 
+  const today = useToday();
   const formattedStartDate = formatDateFromISO(startDate);
   const formattedEndDate = endDate ? formatDateFromISO(endDate) : 'Present';
 
@@ -81,7 +83,7 @@ function ExperienceCard({
                 {formattedStartDate} - {formattedEndDate}
               </div>
               <div className="text-sm text-right">
-                {formatDuration(startDate, endDate)}
+                {formatDuration(startDate, endDate ?? today)}
               </div>
             </section>
           </div>
