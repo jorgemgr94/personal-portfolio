@@ -1,4 +1,5 @@
 import { Markdown } from '@/components/Markdown';
+import PageMeta from '@/components/PageMeta';
 import { personalInfo, resumeConfig } from '@/data/personal-info';
 import { professionalExperiences } from '@/data/professional-experience';
 import {
@@ -22,16 +23,20 @@ function Resume() {
 
   return (
     <div className="min-h-screen bg-white text-slate-900 selection:bg-blue-100 antialiased">
+      <PageMeta
+        title={`${personalInfo.name} | ${personalInfo.role} | Resume`}
+        description={`Resume of ${personalInfo.name}, ${personalInfo.role} in ${personalInfo.location}. Experience, skills and results in backend platforms and distributed systems.`}
+        path="/resume"
+        preview={{
+          src: '/assets/images/previews/resume.png',
+          alt: `Resume of ${personalInfo.name}, ${personalInfo.role}`
+        }}
+      />
       <Head>
-        <title>{`${personalInfo.name} | ${personalInfo.role} | Resume`}</title>
         <meta name="author" content={personalInfo.name} />
         <meta
           name="keywords"
           content="Staff Software Engineer, Distributed Systems, Event-Driven Systems, Go, Node.js, TypeScript, GCP, Kubernetes, RAG"
-        />
-        <meta
-          name="description"
-          content="I’ve been building software for over 12 years, with a focus on backend platforms and distributed systems since 2021."
         />
       </Head>
 
