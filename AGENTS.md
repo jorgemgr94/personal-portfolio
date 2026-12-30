@@ -138,7 +138,7 @@ This document provides guidelines for agentic coding assistants working in this 
 ## Project Configuration
 
 - Next.js 15 with the Pages Router (`src/pages/`)
-- React 19.1.0
+- React 19
 - TypeScript 5.9
 - Tailwind CSS 4
 - Oxlint for linting and Prettier for formatting
